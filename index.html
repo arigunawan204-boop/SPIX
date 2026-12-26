@@ -29,16 +29,16 @@
 </style>
 </head>
 <body>
-<iframe src="https://idx--monitor-ckcyyp7ny6ejhjfdkmk5pm.streamlit.app/~/+/?embed=true" title="SPIX" allow="clipboard-write; fullscreen"></iframe>
+<iframe src="https://idx--monitor-ckcyyp7ny6ejhjfdkmk5pm.streamlit.app/~/+/?embed=true&amp;embed_options=dark_theme" title="SPIX" allow="clipboard-write; fullscreen"></iframe>
 <div id="pembuka">Loading</div>
 <script>
-  // Ditutup saat aplikasi memberi tanda siap, atau paling lama 10 detik
+  // Ditutup saat aplikasi memberi tanda siap, atau paling lama 25 detik
   // (supaya tombol dari Streamlit tetap terlihat kalau aplikasi sedang tidur).
   const tutup = () => document.getElementById("pembuka").classList.add("selesai");
   addEventListener("message", (e) => {
     if (e.data === "spix-siap" && e.origin.endsWith(".streamlit.app")) tutup();
   });
-  setTimeout(tutup, 10000);
+  setTimeout(tutup, 25000);
 </script>
 </body>
 </html>
