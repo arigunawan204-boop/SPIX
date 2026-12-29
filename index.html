@@ -36,13 +36,16 @@
 <iframe src="https://idx--monitor-ckcyyp7ny6ejhjfdkmk5pm.streamlit.app/~/+/?embed=true&amp;embed_options=dark_theme" title="SPIX" allow="clipboard-write; fullscreen"></iframe>
 <div id="pembuka">Loading<svg id="candle" viewBox="0 0 72 52" aria-hidden="true"><g fill="#22c55e"><rect x="15" y="20" width="2" height="28"/><rect x="11" y="26" width="10" height="17" rx="1.5"/></g><g fill="#ef4444"><rect x="35" y="16" width="2" height="25"/><rect x="31" y="22" width="10" height="13" rx="1.5"/></g><g fill="#22c55e"><rect x="55" y="4" width="2" height="33"/><rect x="51" y="9" width="10" height="23" rx="1.5"/></g></svg></div>
 <script>
-  // Ditutup saat aplikasi memberi tanda siap, atau paling lama 25 detik
-  // (supaya tombol dari Streamlit tetap terlihat kalau aplikasi sedang tidur).
+  // Ditutup saat aplikasi memberi tanda siap (isinya sudah tampil), atau paling lama 25 detik
+  // supaya tombol dari Streamlit tetap terlihat kalau aplikasi sedang tidur.
+  // Kalau aplikasi sudah jalan tapi masih mengambil data, ditunggu sampai 2 menit.
   const tutup = () => document.getElementById("pembuka").classList.add("selesai");
+  let batas = setTimeout(tutup, 25000);
   addEventListener("message", (e) => {
-    if (e.data === "spix-siap" && e.origin.endsWith(".streamlit.app")) tutup();
+    if (!e.origin.endsWith(".streamlit.app")) return;
+    if (e.data === "spix-hidup") { clearTimeout(batas); batas = setTimeout(tutup, 120000); }
+    if (e.data === "spix-siap") { clearTimeout(batas); tutup(); }
   });
-  setTimeout(tutup, 25000);
 </script>
 </body>
 </html>
